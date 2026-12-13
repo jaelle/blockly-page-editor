@@ -1,8 +1,40 @@
-# Build a Visual Programming Editor with Blockly
+# Blockly Page Editor
+
+A small visual-programming demo: connect blocks to change a page's heading, text, and colors. This repository includes the original step-by-step tutorial below.
+
+## Run locally
+
+No installation or build step is needed. From the repository directory:
+
+```bash
+python3 -m http.server 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000). Edit the connected sample blocks and click **Run Code Block**. Serve the files over HTTP so the page and editor iframe can communicate.
+
+The example uses its bundled historical Blockly build. Its compressed browser bundles, JavaScript generator, and media files are all included; it does not fetch a runtime dependency from a CDN.
+
+## Restoration
+
+The demo now starts with connected example blocks, supports quotes and Unicode in text, applies colors chosen in the picker, and leaves unconnected settings unchanged. Text is displayed literally. The layout stacks on narrow screens, and the Blockly workspace can be scrolled to reach larger block programs.
+
+Run the generator and page-control checks with Node.js 18 or later:
+
+```bash
+npm test
+```
+
+The original tutorial describes the legacy Blockly API bundled here. Use it with this checkout; current Blockly releases use different APIs.
+
+The former hosted demo URLs currently redirect through the profile's custom domain and return 404. The repaired demo is ready for static hosting; the hosting route is being reviewed separately.
+
+---
+
+## Original tutorial: Build a Visual Programming Editor with Blockly
 
 This tutorial will walk you through the steps of creating a web-based visual programming editor from scratch using Blockly. You will learn how to integrate a resizable Blockly interface into a webpage, create custom blocks, and generate some JavaScript. You will create a Blockly editor that can modify the look and feel of the current webpage. The user will be able to use blocks to change the site colors and edit the header text.
 
-See the completed example at: http://jlcreations.com/blockly-page-editor/
+Run the completed example locally using the instructions above.
 
 ## Index
 * [Working Example and Tutorial Files](#working-example-and-tutorial-files)

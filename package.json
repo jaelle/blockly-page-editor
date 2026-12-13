@@ -1,0 +1,5 @@
+{
+  "name": "blockly-page-editor",
+  "private": true,
+  "scripts": {"test": "node tests/generators.test.cjs"}
+}
