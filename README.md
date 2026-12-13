@@ -26,7 +26,7 @@ npm test
 
 The original tutorial describes the legacy Blockly API bundled here. Use it with this checkout; current Blockly releases use different APIs.
 
-The former hosted demo URLs currently redirect through the profile's custom domain and return 404. The repaired demo is ready for static hosting; the hosting route is being reviewed separately.
+The demo is configured for [blockly.drjaelle.com](https://blockly.drjaelle.com/), independently of the main website. Publishing uses GitHub Pages from the `gh-pages` branch. The subdomain needs a DNS CNAME record pointing to `jaelle.github.io`; GitHub Pages manages its HTTPS certificate.
 
 ---
 
@@ -52,7 +52,7 @@ Run the completed example locally using the instructions above.
 ## Working Example and Tutorial Files
 
 You can view the finished project online at:
-http://jaelle.github.io/blockly-page-editor 
+https://blockly.drjaelle.com/
 
 The files for this tutorial are available on GitHub.
 https://github.com/jaelle/blockly-page-editor
