@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <script src="blockly/blockly_uncompressed.js"></script>
-    <script src="blockly/generators/javascript.js"></script>
+    <script src="blockly/blockly_compressed.js"></script>
+    <script src="blockly/javascript_compressed.js"></script>
     <script src="blockly/msg/js/en.js"></script>
     <script src="javascript.js"></script>
     <script src="blocks.js"></script>
@@ -22,17 +22,38 @@
     </style>
     <script>
       function init() {
-        Blockly.inject(document.body, {toolbox: document.getElementById('toolbox')});
-        // Let the top-level application know that Blockly is ready.
-        window.parent.blockly_loaded(Blockly);
-
-        var rootBlock = Blockly.Block.obtain(Blockly.mainWorkspace, 'page_settings');
-        rootBlock.initSvg();
-        rootBlock.render();
+        Blockly.inject(document.body, {
+          toolbox: document.getElementById('toolbox'),
+          media: 'blockly/media/',
+          scrollbars: true
+        });
+        var workspace = Blockly.mainWorkspace;
+        function createBlock(type, field, value) {
+          var block = Blockly.Block.obtain(workspace, type);
+          if (field) block.setFieldValue(value, field);
+          block.initSvg();
+          block.render();
+          return block;
+        }
+        var rootBlock = createBlock('page_settings');
+        var header = createBlock('page_header');
+        var title = createBlock('page_text', 'page_text', 'My first Blockly page');
+        var paragraph = createBlock('page_text', 'page_text', 'Hello from Blockly!');
+        var textColor = createBlock('color_white');
+        var background = createBlock('color_black');
+        var headerColor = createBlock('color_red');
+        rootBlock.getInput('page_header').connection.connect(header.previousConnection);
+        header.getInput('header_text').connection.connect(title.outputConnection);
+        header.getInput('page_color').connection.connect(headerColor.outputConnection);
+        rootBlock.getInput('page_color').connection.connect(textColor.outputConnection);
+        rootBlock.getInput('page_background').connection.connect(background.outputConnection);
+        rootBlock.getInput('page_paragraph').connection.connect(paragraph.outputConnection);
+        rootBlock.moveBy(20, 20);
         rootBlock.setMovable(false);
         rootBlock.setDeletable(false);
-
+        window.parent.blockly_loaded(Blockly);
       }
+
     </script>
   </head>
   <body onload="init()">

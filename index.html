@@ -1,29 +1,22 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Ugly Page Editor</title>
-	<link rel="stylesheet" type="text/css" href="styles.css" />
-	<!-- function that gets called once Blockly frame loads //-->
-	<script type="text/javascript">
-		window.blockly_loaded = function(blockly) {
-			return window.Blockly = blockly;
-		}
-
-		window.run_code = function() {
-			code = window.Blockly.JavaScript.workspaceToCode();
-			eval(code);
-		}
-	</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ugly Page Editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="blockly_inject.js"></script>
 </head>
 <body>
-	<h1 id="header">Ugly Page Editor</h1>
-	<div id="blockly_editor">
-		<!-- Blockly will be injected in the iframe below //-->
-		<iframe id="blockly" src="blockly.html" width="100%"></iframe>
-	</div>
-	<p id="description">Blockly is a Visual Programming Editor that allows people to 
-		manipulate programs and code using "code blocks" instead of text.</p>
-	<button id="button_run" onclick="run_code()">
-		Run Code Block
-	</button>
+  <h1 id="header">Ugly Page Editor</h1>
+  <p id="instructions">Change a text block or color, then run your blocks to edit this page.</p>
+  <div id="blockly_editor">
+    <iframe id="blockly" src="blockly.html" title="Blockly page editor"></iframe>
+  </div>
+  <p id="description">Blockly is a Visual Programming Editor that allows people to
+    manipulate programs and code using "code blocks" instead of text.</p>
+  <button id="button_run" type="button" onclick="run_code()" disabled>Run Code Block</button>
+  <p id="editor_status" role="status" aria-live="polite">Loading the editor…</p>
+  <noscript><p>Enable JavaScript to use the block editor.</p></noscript>
 </body>
 </html>
